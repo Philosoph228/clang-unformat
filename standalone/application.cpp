@@ -22,7 +22,7 @@
 #include <fmt/chrono.h>
 #include <fmt/color.h>
 #include <fmt/format.h>
-#include <futures/futures.h>
+#include <futures/futures.hpp>
 #include <algorithm>
 #include <chrono>
 #include <filesystem>
@@ -230,7 +230,6 @@ application::evaluate_option_values(
                 possible_values.options.begin()
                 + static_cast<std::vector<std::string>::difference_type>(i));
             evaluation_tasks.emplace_back(futures::async(
-                ex,
                 [this,
                  i,
                  current_cf = current_cf_,
