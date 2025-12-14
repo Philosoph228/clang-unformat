@@ -9,7 +9,16 @@
 #include <clang_format.hpp>
 #include <cli_config.hpp>
 #include <levenshtein.hpp>
-#include <boost/process.hpp>
+#include <boost/version.hpp>
+#if BOOST_VERSION < 108800
+    #include <boost/process.hpp>
+#else
+    #include <boost/process/v1/child.hpp>
+    #include <boost/process/v1/io.hpp>
+    #include <boost/process/v1/pipe.hpp>
+    #include <boost/process/v1/start_dir.hpp>
+    #include<boost/process/v1/search_path.hpp>
+#endif
 #include <fmt/chrono.h>
 #include <fmt/color.h>
 #include <fmt/format.h>
@@ -24,7 +33,13 @@
 #include <string_view>
 
 namespace fs = std::filesystem;
-namespace process = boost::process;
+
+#if BOOST_VERSION < 108800
+    namespace process = boost::process;
+#else
+    namespace process = boost::process::v1;
+#endif
+
 
 application::application(int argc, char **argv)
     : config_(parse_cli(argc, argv)) {}
