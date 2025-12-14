@@ -58,6 +58,7 @@ add_executable(clang-unformat
         standalone/main.cpp)
 target_include_directories(clang-unformat PRIVATE standalone)
 target_compile_features(clang-unformat PRIVATE cxx_std_17)
+target_compile_definitions(clang-unformat PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)
 target_link_libraries(clang-unformat
     Boost::headers
     Boost::program_options
